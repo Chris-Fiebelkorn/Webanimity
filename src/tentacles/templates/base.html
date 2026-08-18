@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Tentacles{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="shell">
+    <aside class="nav">
+      <a class="brand" href="{{ url_for('inbox') }}">
+        <svg class="logo" viewBox="0 0 64 64" aria-hidden="true">
+          <circle cx="32" cy="26" r="14" fill="currentColor"/>
+          <path d="M18 34c-6 10-10 22-4 26M26 38c-2 12-1 22 6 22M38 38c2 12 1 22-6 22M46 34c6 10 10 22 4 26"
+                fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+          <circle cx="26" cy="24" r="2.5" fill="#0b1220"/>
+          <circle cx="38" cy="24" r="2.5" fill="#0b1220"/>
+        </svg>
+        <span>Tentacles</span>
+      </a>
+      <nav>
+        <a href="{{ url_for('inbox') }}">Unread <em>{{ counts.unread }}</em></a>
+        <a href="{{ url_for('starred') }}">Starred <em>{{ counts.starred }}</em></a>
+        <a href="{{ url_for('all_items') }}">All items</a>
+        <a href="{{ url_for('subscriptions') }}">Subscriptions <em>{{ counts.subscriptions }}</em></a>
+        <a href="{{ url_for('add_form') }}">Add feed</a>
+      </nav>
+      <div class="nav-actions">
+        <form method="post" action="{{ url_for('refresh_all') }}">
+          <button type="submit">Refresh all</button>
+        </form>
+        <form method="post" action="{{ url_for('load_demo') }}">
+          <button type="submit" class="ghost">Load demo feeds</button>
+        </form>
+      </div>
+    </aside>
+    <main>
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+          <p class="flash {{ category }}">{{ message }}</p>
+        {% endfor %}
+      {% endwith %}
+      {% block content %}{% endblock %}
+    </main>
+  </div>
+</body>
+</html>

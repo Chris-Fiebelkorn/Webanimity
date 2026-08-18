@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+  <channel>
+    <title>Example News</title>
+    <link>https://example.com/</link>
+    <description>A tiny news feed used by Tentacles tests and the demo command.</description>
+    <item>
+      <title>Octopuses taste with their tentacles</title>
+      <link>https://example.com/octopuses</link>
+      <guid>https://example.com/octopuses</guid>
+      <pubDate>Mon, 03 Mar 2025 09:00:00 GMT</pubDate>
+      <author>marina@example.com (Marina)</author>
+      <description><![CDATA[<p>Each sucker has <strong>taste receptors</strong>.</p><script>alert('xss')</script>]]></description>
+    </item>
+    <item>
+      <title>Why RSS still matters</title>
+      <link>https://example.com/rss-matters</link>
+      <guid>urn:uuid:11111111-2222-3333-4444-555555555555</guid>
+      <pubDate>Tue, 04 Mar 2025 12:30:00 GMT</pubDate>
+      <description>Own your reading list.</description>
+    </item>
+  </channel>
+</rss>

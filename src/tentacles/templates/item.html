@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}{{ item.title }} · Tentacles{% endblock %}
+{% block content %}
+  <article class="item-page">
+    <p class="eyebrow">
+      <a href="{{ url_for('subscription_detail', subscription_id=item.subscription_id) }}">{{ item.subscription_title }}</a>
+      {% if item.published_at %} · {{ item.published_at | when }}{% endif %}
+      {% if item.author %} · {{ item.author }}{% endif %}
+    </p>
+    <h1>{{ item.title }}</h1>
+    <div class="row-actions">
+      {% if item.url %}
+        <a class="button" href="{{ item.url }}">Open original</a>
+      {% endif %}
+      <form method="post" action="{{ url_for('star_item', item_id=item.id) }}">
+        <button class="ghost" type="submit">{{ "Unstar" if item.is_starred else "Star" }}</button>
+      </form>
+      <form method="post" action="{{ url_for('mark_unread', item_id=item.id) }}">
+        <button class="ghost" type="submit">Mark unread</button>
+      </form>
+    </div>
+    {% if item.is_audio %}
+      <div class="player">
+        <p>Podcast episode</p>
+        <audio controls preload="none" src="{{ item.media_url }}"></audio>
+      </div>
+    {% elif item.source_type == 'youtube' and item.url %}
+      <p class="meta">YouTube video — open the original link to watch.</p>
+    {% endif %}
+    <div class="body">
+      {{ item.summary | safe_html | safe }}
+    </div>
+  </article>
+{% endblock %}

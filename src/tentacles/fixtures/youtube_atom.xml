@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom"
+      xmlns:yt="http://www.youtube.com/xml/schemas/2015"
+      xmlns:media="http://search.yahoo.com/mrss/">
+  <title>Demo Channel</title>
+  <link rel="alternate" href="https://www.youtube.com/channel/UCDEMOCHANNELID000000"/>
+  <id>yt:channel:UCDEMOCHANNELID000000</id>
+  <entry>
+    <id>yt:video:dQwVideoId000</id>
+    <yt:videoId>dQwVideoId000</yt:videoId>
+    <title>How an octopus unscrews a jar</title>
+    <link rel="alternate" href="https://www.youtube.com/watch?v=dQwVideoId000"/>
+    <published>2025-03-06T15:00:00+00:00</published>
+    <updated>2025-03-06T15:00:00+00:00</updated>
+    <author><name>Demo Channel</name></author>
+    <media:group>
+      <media:thumbnail url="https://example.com/thumb.jpg" width="480" height="360"/>
+      <media:description>A jar, a tank, a plan.</media:description>
+    </media:group>
+  </entry>
+</feed>

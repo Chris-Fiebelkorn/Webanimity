@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd">
+  <channel>
+    <title>Deep Sea Dispatch</title>
+    <link>https://example.com/podcast</link>
+    <description>Stories from the mesopelagic.</description>
+    <itunes:author>Kelp Studios</itunes:author>
+    <item>
+      <title>Episode 1: Bioluminescence</title>
+      <link>https://example.com/podcast/ep1</link>
+      <guid>ep-1-bioluminescence</guid>
+      <pubDate>Wed, 05 Mar 2025 08:00:00 GMT</pubDate>
+      <description>Lights in the dark.</description>
+      <enclosure url="https://example.com/audio/ep1.mp3" length="12345678" type="audio/mpeg"/>
+    </item>
+    <item>
+      <title>Episode 2: Pressure</title>
+      <link>https://example.com/podcast/ep2</link>
+      <guid>ep-2-pressure</guid>
+      <pubDate>Wed, 12 Mar 2025 08:00:00 GMT</pubDate>
+      <description>How animals survive the crush.</description>
+      <enclosure url="https://example.com/audio/ep2.mp3" length="23456789" type="audio/mpeg"/>
+    </item>
+  </channel>
+</rss>

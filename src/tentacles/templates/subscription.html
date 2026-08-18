@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}{{ subscription.title }} · Tentacles{% endblock %}
+{% block content %}
+  <header class="page-head">
+    <div>
+      <p class="eyebrow">{{ subscription.source_type }} · id {{ subscription.id }}</p>
+      <h1>{{ subscription.title }}</h1>
+      {% if subscription.site_url %}
+        <p class="meta"><a href="{{ subscription.site_url }}">{{ subscription.site_url }}</a></p>
+      {% endif %}
+    </div>
+    <div class="row-actions">
+      <form method="post" action="{{ url_for('refresh_one', subscription_id=subscription.id) }}">
+        <button type="submit">Refresh</button>
+      </form>
+      <form method="post" action="{{ url_for('catchup_subscription', subscription_id=subscription.id) }}">
+        <button class="ghost" type="submit">Catch up</button>
+      </form>
+      <form method="post" action="{{ url_for('delete_subscription', subscription_id=subscription.id) }}"
+            onsubmit="return confirm('Unsubscribe from {{ subscription.title }}?');">
+        <button class="danger ghost" type="submit">Unsubscribe</button>
+      </form>
+    </div>
+  </header>
+  {% if subscription.description %}
+    <p class="lede">{{ subscription.description }}</p>
+  {% endif %}
+  {% if not items %}
+    <p class="empty">No items yet. Try Refresh.</p>
+  {% else %}
+    <ol class="item-list">
+      {% for item in items %}
+        <li class="{{ 'is-read' if item.is_read else '' }}">
+          <a href="{{ url_for('item_detail', item_id=item.id) }}">
+            <span class="meta">{% if item.published_at %}{{ item.published_at | when }}{% endif %}</span>
+            <strong>{{ item.title }}</strong>
+          </a>
+          <form method="post" action="{{ url_for('star_item', item_id=item.id) }}">
+            <button class="star {{ 'on' if item.is_starred else '' }}" type="submit">★</button>
+          </form>
+        </li>
+      {% endfor %}
+    </ol>
+  {% endif %}
+{% endblock %}

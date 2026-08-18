@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tentacles"
+version = "0.1.0"
+description = "An extensible RSS, podcast, and (soon) YouTube subscription reader."
+readme = "README.md"
+requires-python = ">=3.11"
+license = {text = "MIT"}
+authors = [{name = "Webanimity"}]
+keywords = ["rss", "podcast", "feed-reader", "youtube"]
+dependencies = [
+    "feedparser>=6.0.11",
+    "flask>=3.0.0",
+    "requests>=2.31.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+tentacles = "tentacles.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+tentacles = ["templates/*", "static/*", "fixtures/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-q"

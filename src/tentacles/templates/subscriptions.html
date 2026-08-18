@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Subscriptions · Tentacles{% endblock %}
+{% block content %}
+  <header class="page-head">
+    <h1>Subscriptions</h1>
+    <a class="button" href="{{ url_for('add_form') }}">Add feed</a>
+  </header>
+  {% if not subscriptions %}
+    <p class="empty">You are not following anything yet.</p>
+  {% else %}
+    <ul class="sub-list">
+      {% for sub in subscriptions %}
+        <li>
+          <a href="{{ url_for('subscription_detail', subscription_id=sub.id) }}">
+            <span class="badge">{{ sub.source_type }}</span>
+            <strong>{{ sub.title }}</strong>
+            <span class="meta">{{ sub.unread_count }} unread</span>
+          </a>
+        </li>
+      {% endfor %}
+    </ul>
+  {% endif %}
+{% endblock %}
